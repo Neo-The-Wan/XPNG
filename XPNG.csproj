@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- GUI subsystem so Explorer/CLI launches open no console window; -b writes to redirected stdout/stderr. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>XPNG.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Exclude nested test project sources from the app assembly. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);XPNG.Tests\**</DefaultItemExcludes>
+
+    <!-- Standalone compressed single-file executable (safe with trimming because no reflection is used). -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>true</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="XPNG.ico"/>
+    <None Include="app.manifest"/>
+    <InternalsVisibleTo Include="XPNG.Tests"/>
+  </ItemGroup>
+
+  <!-- Auto-publish Release builds to bin\Release\<tfm>\publish\ (omitting RID); guard flags prevent recursion, double-publish, and test-project publishing. -->
+  <Target Name="AutoPublishOnReleaseBuild"
+          AfterTargets="Build"
+          Condition="'$(Configuration)' == 'Release' And '$(_IsPublishing)' != 'true' And '$(_IsAutoPublishing)' != 'true' And '$(DeployOnBuild)' != 'true' And '$(_SkipAutoPublish)' != 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)"
+             Targets="Publish"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishDir=$(MSBuildProjectDirectory)\bin\$(Configuration)\$(TargetFramework)\publish\;_IsAutoPublishing=true"/>
+  </Target>
+
+</Project>

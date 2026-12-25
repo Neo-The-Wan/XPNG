@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="XPNG.csproj"/>
+  <Project Path="XPNG.Tests/XPNG.Tests.csproj"/>
+</Solution>
