@@ -1,0 +1,25 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+publish/
+
+# IDE / editor files
+.idea/
+.vs/
+*.user
+*.suo
+*.DotSettings.user
+*.sln.docstates
+*.swp
+*~
+
+# Test / temporary artifacts
+TestResults/
+*.trx
+*.coverage
+*.xpng.tmp
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

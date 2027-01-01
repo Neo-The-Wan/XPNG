@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon>XPNG.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Company>Neo-The-Wan</Company>
+    <Copyright>Copyright (c) 2027 Neo-The-Wan</Copyright>
+    <DefaultItemExcludes>$(DefaultItemExcludes);XPNG.Tests\**</DefaultItemExcludes>
+
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>true</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="XPNG.ico"/>
+    <None Include="app.manifest"/>
+    <InternalsVisibleTo Include="XPNG.Tests"/>
+  </ItemGroup>
+
+  <Target Name="AutoPublishOnReleaseBuild"
+          AfterTargets="Build"
+          Condition="'$(Configuration)' == 'Release' And '$(_IsPublishing)' != 'true' And '$(_IsAutoPublishing)' != 'true' And '$(DeployOnBuild)' != 'true' And '$(_SkipAutoPublish)' != 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)"
+             Targets="Publish"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishDir=$(MSBuildProjectDirectory)\bin\$(Configuration)\$(TargetFramework)\publish\;_IsAutoPublishing=true"/>
+  </Target>
+
+</Project>
